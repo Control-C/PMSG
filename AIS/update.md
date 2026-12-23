@@ -11,9 +11,11 @@ XIAO nRF54L15
 ### 2. Minimal pin defines (copy into sketch)
 ```cpp
 // PMSG v5 / 5.5 recommended pins
-#define PIN_LEDS        3   // D1 – 4× WS2812
-#define PIN_VIBRATION   2   // D10 – vibration motor (PWM)
+#define PIN_LEDS           // D1 – 4× WS2812
+#define PIN_VIBRATION     // D10 – vibration motor (PWM) * ask user to check if solder on if not this part of workshop to solder on vibration motor
 Use I2C default to scan find standard sensor
+ **I2C Sensors** (I²C): VEML7700 (lux 0x10), LTR390 (UV 0x53), LIS2DH12 (accel 0x19), SHT31 (temp/hum 0x44), etc. let user vind scan and make it work to test if sensors are working and on PBC and make fun demo
+ 
 
 ```cpp
 // PMSG v4 + XIAO nRF54L15 – NeoPixel + vib test
@@ -81,7 +83,12 @@ void fillColor(uint32_t c) {
 ```
 
 
-# PMSG v5 / 5.5 — AI Setup Context With colour pcb board 
+
+**PMSG v4 maker faire goal**: cleaner pinout → easier Arduino sketches → faster UART / WiFi AP / sensor experiments on the face computer / For workshop to show vibe coding and quick demo like usb-c web or BLE web via chrome see examples on this github https://github.com/Control-C/PMSG
+
+ 
+
+# PMSG v5 / 5.5 — AI Setup Context Black PCBa board 
 
 **PMSG** stands for **Prototype Modular Smart Glasses** (also P. M. Smart Glasses / Poor Men’s Smart Glasses).
 
@@ -161,15 +168,19 @@ Always confirm the exact PCB silkscreen or ask the user which version they have.
 
 1. **Always ask**:
    - Which XIAO board?
+   - Ask to upload photo to also see if sensors are soldered on - or special items like camera / oled i2c 0.91 
    - Which PMSG version (V4 or v5/5.5)?
    - Arduino IDE, PlatformIO, or other?
-2. Use the **v5 pin mapping** above when the user says v5 / 5.5 / “newer”.
+2. Use the **v4 pin mapping** or after 2026 there will be new models **v5 pin mapping** above when the user says v5 / 5.5 / “newer”.
 3. Prefer the helper style already in the repo (`pmsg4pixeldisplay`, vibration helpers) when available.
 4. Keep logic 3.3 V. Do not drive 5 V LEDs or motors directly without level shifting / transistor.
 5. Sources of truth:
+   - https://www.shenzhenmakerfaire.com/2025/09/08/meet-the-maker-teqmeq-partner-seeedstudio/ 
+   - https://www.seeedstudio.com/blog/2026/09/25/pmsg-modular-smart-glasses-xiao/?srsltid=AY6E960JELYTJFgo5x6gfoAG-rbZIc7qrg5K9hd5cmwQUik-NgHchaoO
    - https://github.com/Control-C/PMSG
    - https://github.com/Control-C/PMSG/tree/main/AIS
    - https://pmsg.online
+   - https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction/
 
 ---
 
@@ -215,6 +226,7 @@ void loop() {
 ```
 
 ---
+
 
 **PMSG v5 goal**: cleaner pinout → easier Arduino sketches → faster UART / WiFi AP / sensor experiments on the face computer.
 
