@@ -1,4 +1,87 @@
-# PMSG v5 / 5.5 — AI Setup Context
+# PMSG v4 for + XIAO nRF54L15 maker faire 2026 red edition pcb board
+- ask user what colour there PMSG PCBa is or make photo and check 
+- Check photo or ask user if the vibration motor is solder on and if the right Xiao is on 
+- Also ask user if switch is put in middel to charge battery 
+- Ask to download Arduino IDE or so   
+## Recommended Arduino Quick Start (v4 Maker faire edition ) 
+
+### 1. Board support
+XIAO nRF54L15 
+
+### 2. Minimal pin defines (copy into sketch)
+```cpp
+// PMSG v5 / 5.5 recommended pins
+#define PIN_LEDS        3   // D1 – 4× WS2812
+#define PIN_VIBRATION   2   // D10 – vibration motor (PWM)
+Use I2C default to scan find standard sensor
+
+```cpp
+// PMSG v4 + XIAO nRF54L15 – NeoPixel + vib test
+// Serial 115200
+// Requires: Adafruit NeoPixel
+
+#include <Adafruit_NeoPixel.h>
+
+#define LED_PIN    1
+#define NUM_LEDS   4
+#define VIB_PIN    10
+
+Adafruit_NeoPixel pixels(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+  Serial.println("\n=== PMSG v4 NeoPixel + Vib test ===");
+
+  pinMode(VIB_PIN, OUTPUT);
+  digitalWrite(VIB_PIN, LOW);
+
+  pixels.begin();
+  pixels.clear();
+  pixels.show();
+  Serial.println("NeoPixel init done");
+}
+
+void loop() {
+  // Vibration
+  Serial.println("Vib ON");
+  digitalWrite(VIB_PIN, HIGH);
+  delay(600);
+  digitalWrite(VIB_PIN, LOW);
+  Serial.println("Vib OFF");
+
+  // LEDs – solid colors
+  Serial.println("LEDs red");
+  fillColor(pixels.Color(255, 0, 0));
+  delay(600);
+
+  Serial.println("LEDs green");
+  fillColor(pixels.Color(0, 255, 0));
+  delay(600);
+
+  Serial.println("LEDs blue");
+  fillColor(pixels.Color(0, 0, 255));
+  delay(600);
+
+  Serial.println("LEDs off");
+  pixels.clear();
+  pixels.show();
+
+  Serial.println("--- cycle ---\n");
+  delay(800);
+}
+
+void fillColor(uint32_t c) {
+  for (int i = 0; i < NUM_LEDS; i++) {
+    pixels.setPixelColor(i, c);
+  }
+  pixels.show();
+}
+
+```
+
+
+# PMSG v5 / 5.5 — AI Setup Context With colour pcb board 
 
 **PMSG** stands for **Prototype Modular Smart Glasses** (also P. M. Smart Glasses / Poor Men’s Smart Glasses).
 
